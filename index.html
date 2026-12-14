@@ -258,7 +258,7 @@ function render(){
  $('#chips').innerHTML=[{k:'all'},...B].map(b=>`<button class="chip" type="button" data-k="${b.k}" aria-pressed="${F===b.k}">${esc(b.k==='all'?t('all'):bn(b))}</button>`).join('');
  $('#grid').innerHTML=B.filter(b=>F==='all'||b.k===F).map(b=>`<section class="bgrp" id="b-${b.k}"><div class="bh">${LG[b.k]?`<span class="lgs">${lg(b.k,'')}</span>`:`<em>${esc(bn(b)).slice(0,1)}</em>`}<h3>${esc(bn(b))}</h3></div><div class="grid">${b.items.map((it,i)=>card({...it,b},'card').replace('style="',`style="--i:${i};`)).join('')}</div></section>`).join('');
  const st=$('#stage');st.querySelectorAll('.fan').forEach(e=>e.remove());
- [['taybat','#2b2d91'],['mgnt','#fef8ea'],['1eighty','#cbd304']].forEach(([k,c])=>st.insertAdjacentHTML('beforeend',`<a class="fan" href="#work" data-k="${k}" style="background:${c}" aria-label="${esc(bn(B.find(b=>b.k===k)))}">${lg(k,'')}</a>`));
+ [['ox','#141414'],['mgnt','#fef8ea'],['1eighty','#cbd304']].forEach(([k,c])=>st.insertAdjacentHTML('beforeend',`<a class="fan" href="#work" data-k="${k}" style="background:${c}" aria-label="${esc(bn(B.find(b=>b.k===k)))}">${lg(k,'')}</a>`));
  $('#svc').innerHTML=SV.map(([g,its])=>`<div class="grp"><h3>${g[L==='ar'?1:0]}</h3><div class="svc">${its.map(s=>`<div class="it"><svg viewBox="0 0 24 24" aria-hidden="true">${s[4]}</svg><span><h3>${L==='ar'?s[1]:s[0]}</h3><p>${L==='ar'?s[3]:s[2]}</p></span></div>`).join('')}</div></div>`).join('');
  $('#cbtns').innerHTML=`<div class="soc">${soc('si')}</div><p class="num"><span>${t('cFor')}</span><a dir="ltr" href="https://wa.me/${CONTACT.whatsapp}" target="_blank" rel="noopener">+20 100 196 5563</a>${CONTACT.email?`<a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>`:''}</p>`;
  $('#fsoc').innerHTML=soc('fi');
